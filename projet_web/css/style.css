@@ -1,0 +1,22 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  background-color: var(--fond-sombre);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  text-align: right;
+  color: var(--texte-pied);
+  background-color: var(--fond-sombre);
+}
