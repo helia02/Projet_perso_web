@@ -1,3 +1,184 @@
+@font-face {
+  font-family: "Epilogue";
+  src: url("../fonts/epilogue.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Les variables se déclarent sur :root (l'élément <html>)
+   et s'utilisent avec var(--nom) */
+:root {
+  /* Charte graphique de l'école : les couleurs, telles quelles */
+  --bleu-nuit: #190f2d;
+  --violet: #460ae6;
+  --jaune: #ddf849;
+  --noir: #131313;
+  --gris: #828282;
+  --gris-clair: #eeeeee;
+
+  /* Le rôle de chaque couleur dans le site.
+     Contrastes mesurés (texte normal : 4,5:1 minimum) :
+     - violet sur blanc : 8,6:1 ;
+     - blanc sur bleu nuit : 18:1 ; jaune sur bleu nuit : 15:1.
+       Le jaune n'est JAMAIS utilisé pour du texte sur fond clair
+       (1,2:1 sur blanc : illisible). */
+  --fond: #ffffff;                 /* bandeaux pairs, cartes */
+  --fond-sombre: var(--bleu-nuit); /* bandeaux impairs, en-tête, pied de page */
+  --texte: var(--noir);
+  /* Le gris de la charte (#828282) n'atteint que 3,8:1 sur blanc :
+     assez pour une bordure (3:1), pas pour du texte.
+     Pour le texte secondaire, on l'assombrit : 5,7:1 sur blanc. */
+  --texte-doux: #666666;
+  --texte-pied: var(--gris-clair); /* texte sur fond sombre */
+  --accent: var(--violet);       /* LA couleur d'accent */
+  --accent-fonce: var(--bleu-nuit); /* survol, fin des dégradés */
+  --surligne: var(--jaune);      /* mise en avant, sur fond sombre uniquement */
+  --bordure: var(--gris);       /* traits et cadres : 3,8:1 sur blanc */
+  /* Voile violet à 15 %, posé sur le bleu nuit des cartes foncées
+     et des en-têtes du tableau (un dégradé d'une seule couleur) */
+  --voile-violet: linear-gradient(rgba(70, 10, 230, 0.15), rgba(70, 10, 230, 0.15));
+  /* « Ombre » jaune décalée en bas à droite (photo de l'accueil, coordonnées) :
+     décalage horizontal, décalage vertical, flou (0 = bord net), couleur */
+  --ombre-jaune: 1rem 1rem 0 var(--jaune);
+
+  /* Les deux familles de polices, avec des polices de secours */
+  --police-texte: "Epilogue", system-ui, "Segoe UI", Arial, sans-serif;
+  --police-code: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* Largeur maximale du contenu dans les bandeaux */
+  --largeur: 60rem;
+}
+
+
+/* ========== 2. BASE (éléments) ========== */
+
+/* La largeur d'une boîte inclut son padding et sa bordure.
+   « * » ne cible pas les pseudo-éléments (::before, ::after) :
+   on les ajoute, sinon la bordure des pastilles de la frise
+   (Formation) s'ajouterait à leur largeur et les décalerait. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+}
+
+/* Éléments « techniques » (technologies, formats de fichier, étiquettes…) :
+   police à chasse fixe, comme dans un éditeur de code.
+   Les dates au milieu d'une phrase gardent la police du texte. */
+.formation time,
+figcaption,
+dt,
+.badges,
+.info-fichier {
+  font-family: var(--police-code);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+/* Liens : toujours soulignés, car un lien ne doit jamais se distinguer
+   par la couleur seule. Mais le trait est affiné :
+   - text-decoration-color : un trait plus clair que le texte ;
+   - text-decoration-thickness : son épaisseur ;
+   - text-underline-offset : sa distance au texte. À 0.3em, le trait passe
+     sous les lettres qui descendent (g, p, q, y) au lieu de les croiser. */
+a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration-color: rgba(70, 10, 230, 0.4); /* le violet, à 40 % */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Au survol : le texte fonce, le trait prend sa couleur et s'épaissit */
+a:hover {
+  color: var(--accent-fonce);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+/* Focus visible au clavier : on ne supprime jamais le contour, on le renforce */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Images fluides : jamais plus larges que leur conteneur */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--fond);
+}
+
+th,
+td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* En-têtes du tableau : même fond que les cartes foncées */
+th {
+  background-color: var(--bleu-nuit);
+  background-image: var(--voile-violet);
+  color: white;
+}
+
+
+/* ========== 3. MISE EN PAGE ========== */
+
+/* --- L'astuce des bandeaux ---
+   Chaque bloc prend toute la largeur (son fond aussi),
+   mais ses marges intérieures gauche et droite grandissent
+   pour que le TEXTE ne dépasse jamais --largeur.
+   max() garde au moins 1.5rem de marge sur petit écran. */
+header,
+main > *,
+footer {
+  padding-left: max(1.5rem, (100% - var(--largeur)) / 2);
+  padding-right: max(1.5rem, (100% - var(--largeur)) / 2);
+}
+
+/* --- En-tête (fixé en haut sur grand écran : voir les media queries) --- */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -9,14 +190,1000 @@ header {
   background-color: var(--fond-sombre);
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
+
+/* --- Les bandeaux ---
+   Toutes les rubriques sont sur fond blanc : seuls le hero,
+   l'en-tête et le pied de page sont foncés. Les rubriques étant courtes,
+   l'espacement vertical reste modéré pour qu'elles s'enchaînent. */
+main > section {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* --- Page Contact : coordonnées et formulaire côte à côte s'il y a la place --- */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.contact section {
+  flex: 1 1 12rem;
+}
+
+/* Le formulaire (2e section) prend deux fois plus de place.
+   Même marge en haut que la carte des coordonnées (voir « Cartes foncées ») :
+   les deux titres sont ainsi alignés quand les sections sont côte à côte. */
+.contact section + section {
+  flex: 2 1 20rem;
+  padding-top: 1.5rem;
+}
+
+/* --- Pied de page : bandeau foncé ---
+   Sur mobile : le logo de l'école, puis les liens et le copyright, centrés.
+   Sur grand écran : le logo à gauche, le reste à droite (voir les media queries). */
 footer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
   gap: 1.5rem;
   padding-top: 2rem;
   padding-bottom: 2rem;
-  text-align: right;
+  text-align: center;
   color: var(--texte-pied);
   background-color: var(--fond-sombre);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Liens sur fond foncé (en-tête, pied de page, cartes foncées) : blancs,
+   avec un trait blanc semi-transparent. Au survol, le jaune
+   (le violet des autres liens serait illisible ici : 2,3:1). */
+header a,
+footer a,
+.en-bref a,
+.coordonnees a,
+.projet a {
+  color: white;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+header a:hover,
+footer a:hover,
+.en-bref a:hover,
+.coordonnees a:hover,
+.projet a:hover {
+  color: var(--surligne);
+}
+
+/* Sur fond foncé, le contour de focus violet ne se verrait pas : il devient jaune */
+header a:focus-visible,
+footer a:focus-visible,
+.en-bref a:focus-visible,
+.coordonnees a:focus-visible,
+.projet a:focus-visible {
+  outline-color: var(--surligne);
+}
+
+/* Logo de l'école : blanc et jaune, prévu pour un fond foncé.
+   width fixe la taille affichée ; height: auto (règle img) garde les proportions. */
+/* Le lien (qui contient le logo) devient un bloc de la taille du logo :
+   le contour de focus entoure ainsi exactement l'image */
+.ecole a {
+  display: block;
+  width: 10rem;
+  margin-top: 0.5rem;
+}
+
+.ecole img {
+  display: block;
+  width: 100%;
+}
+
+/* Liens du pied de page sur une ligne, centrés verticalement
+   (le bouton est plus haut que les liens simples) */
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem; /* 1rem entre les lignes, 1.5rem entre les liens */
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Copyright et lien vers les mentions légales : texte plus petit,
+   secondaire par rapport aux liens du pied de page */
+.pied-liens p {
+  font-size: 0.875rem;
+}
+
+/* Bouton « Télécharger mon CV » du pied de page :
+   creux, contour et texte jaunes (15:1 sur le bleu nuit).
+   « footer .bouton » l'emporte sur « footer a » (une classe compte plus qu'une balise). */
+footer .bouton {
+  margin: 0;
+  color: var(--surligne);
+  border-color: var(--surligne);
+}
+
+/* Au survol : le bouton se remplit de jaune, texte bleu nuit (15:1) */
+footer .bouton:hover {
+  color: var(--bleu-nuit);
+  background-color: var(--surligne);
+}
+
+
+/* ========== 4. COMPOSANTS ========== */
+
+/* --- Logo --- */
+.logo {
+  margin: 0;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+/* Le logo est reconnaissable par sa place : pas besoin de soulignement.
+   Blanc (comme les autres liens de l'en-tête), suivi du tiret bas jaune
+   (voir « Coordonnées » : même règle ::after). */
+.logo a {
+  font-weight: bold; /* plus gras que les autres liens (600) */
+  text-decoration: none;
+}
+
+/* --- Menus (menu principal et sommaire) : liens côte à côte --- */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+/* text-decoration-line (et non text-decoration) : on ajoute le trait
+   sans effacer l'épaisseur et le décalage définis pour tous les liens */
+nav a:hover {
+  text-decoration-line: underline;
+}
+
+/* Lien de la page en cours (aria-current="page" dans le HTML) :
+   jaune ET souligné, pour ne pas reposer sur la couleur seule.
+   aria-current est un attribut d'état (comme [type="checkbox"]) :
+   le style suit ainsi exactement ce qu'annoncent les lecteurs d'écran. */
+header a[aria-current="page"] {
+  color: var(--surligne);
+  text-decoration-line: underline;
+}
+
+/* Sommaires des pages CV et Mentions légales (les seuls <nav> placés dans <main>) */
+main nav {
+  border-bottom: 1px solid var(--bordure);
+}
+
+main nav ul {
+  justify-content: center;
+  padding: 1rem 0;
+  font-size: 0.95rem;
+}
+
+/* --- Hero : bandeau d'accueil (1re section de chaque page) --- */
+.hero a,
+.hero a:hover {
+  color: white;
+}
+
+.hero a {
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Sur fond foncé, le contour de focus doit être clair pour rester visible */
+.hero a:focus-visible {
+  outline-color: var(--surligne);
+}
+
+.hero {
+  /* Hauteur minimale commune : les bandeaux CV et Contact
+     ont la même hauteur, même si leur texte est plus ou moins long */
+  min-height: 20rem;
+  /* Plus d'espace que les rubriques ; le dégradé de la page d'accueil
+     sur mobile est calculé avec cette marge (voir .presentation) */
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+
+  /* Deux images de fond superposées : la 1re (le dégradé) se dessine
+     par-dessus la 2e (la photo), comme un filtre de couleur.
+     Le filtre reprend les couleurs de la charte : violet (#460ae6) en haut à gauche,
+     bleu nuit (#190f2d) en bas à droite. Les variables ne peuvent pas
+     recevoir de transparence ici : on réécrit leurs valeurs en rgba.
+     Il est semi-transparent : la photo reste visible, et le texte blanc
+     garde un contraste d'au moins 4,5:1. Calcul : même sur un point
+     tout blanc de la photo, le violet à 90 % donne encore 7,5:1.
+     Plus le filtre est opaque, moins on lit le texte de la photo.
+     Le chemin de url() part du fichier CSS : on remonte d'un dossier avec ../ */
+  background-image:
+    linear-gradient(to bottom right, rgba(70, 10, 230, 0.9), rgba(25, 15, 45, 0.95)),
+    url("../images/fond-hero.jpg");
+
+  /* cover : la photo couvre tout le bandeau, quelle que soit sa taille
+     (elle est agrandie autant que nécessaire, et ce qui dépasse est coupé).
+     Elle reste centrée et ne se répète pas.
+     La couleur de fond s'affiche le temps que la photo se charge. */
+  background-color: var(--fond-sombre);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2.25rem;
+}
+
+.hero p {
+  margin: 0.25rem 0;
+  font-size: 1.15rem;
+}
+
+/* --- Page d'accueil : photo à côté du texte --- */
+
+/* Sur mobile, la photo est au-dessus du texte : le filtre est vertical.
+   - En haut, derrière la photo (où il n'y a pas de texte) : filtre violet
+     plus léger (75 %), la photo de fond se voit davantage.
+   - À 16rem, juste avant le texte (marge 2.5rem + photo 12.5rem
+     + place de l'ombre 1rem + espace 1.5rem = 17.5rem) : bleu nuit opaque,
+     contraste maximal.
+   Les étapes sont en rem, comme la photo et les marges :
+   elles restent alignées même si l'utilisateur agrandit le texte. */
+.presentation {
+  background-image:
+    linear-gradient(to bottom, rgba(70, 10, 230, 0.75) 0, rgba(70, 10, 230, 0.9) 10rem, var(--bleu-nuit) 16rem),
+    url("../images/fond-hero.jpg");
+}
+
+/* order: -1 place la photo en premier à l'écran.
+   Dans le HTML, elle reste APRÈS le titre : l'ordre de lecture est préservé. */
+.photo {
+  order: -1;
+  width: 12.5rem;
+  height: 12.5rem;
+  object-fit: cover; /* recadre la photo au lieu de la déformer */
+  border-radius: 1.5rem;
+  /* « Ombre » jaune décalée, dans le style de l'école (voir --ombre-jaune).
+     L'ombre suit les coins arrondis de l'image. Elle ne prend pas de place
+     dans la page : la marge à droite et en bas lui laisse de l'espace. */
+  box-shadow: var(--ombre-jaune);
+  margin-right: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Boutons (liens d'action) --- */
+/* Sur mobile : texte et marges intérieures réduits,
+   pour que chaque bouton tienne sur une seule ligne */
+.hero .boutons {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+.bouton {
+  display: inline-block;
+  margin: 0.3rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Format et poids du fichier : information utile, mais secondaire */
+.info-fichier {
+  font-size: 0.8em; /* em : 80 % de la taille du texte du bouton */
+  font-weight: normal;
+}
+
+/* Deux classes dans le sélecteur : il est plus spécifique que « .hero a »
+   et l'emporte donc sur la couleur blanche des liens du bandeau.
+   Bouton principal : le jaune de la charte, texte bleu nuit (15:1). */
+.boutons .bouton-principal {
+  background-color: var(--surligne);
+  border-color: var(--surligne);
+  color: var(--bleu-nuit);
+}
+
+/* Survol des boutons du hero : fond légèrement éclairci, contour jaune */
+.boutons .bouton:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--surligne);
+  color: white;
+}
+
+/* --- Rubriques du CV --- */
+article {
+  margin-bottom: 1.25rem;
+}
+
+article h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Les deux paragraphes qui suivent le titre : établissement et dates */
+article h3 + p,
+article h3 + p + p {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+/* Formation : une frise chronologique verticale.
+   Le trait est la bordure gauche de chaque article ;
+   la pastille est un élément ajouté en CSS (::before). */
+.formation article {
+  position: relative;
+  margin: 0;
+  padding: 0 0 2rem 2rem;
+  border-left: 4px solid var(--bordure);
+}
+
+.formation article:last-of-type {
+  padding-bottom: 0;
+}
+
+.formation article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* Centrer la pastille sur le trait :
+     left: 0 correspond au bord droit du trait (la bordure de l'article) ;
+     le centre du trait est donc à -2px (moitié de 4px),
+     et le bord gauche de la pastille à -2px - 0.875rem (moitié de 1.75rem),
+     soit -1rem (16px). */
+  left: -1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--fond);
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+
+.formation time {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- Cartes foncées (Expériences, Compétences, En bref, Coordonnées) ---
+   Dans le style du site de l'école : fond légèrement teinté de violet,
+   fin contour clair, grands coins arrondis, texte blanc, détails en jaune.
+   Deux couches de fond, comme pour le hero : un voile violet à 15 %
+   (le dégradé, d'une seule couleur) par-dessus le bleu nuit.
+   Le texte blanc garde un contraste de plus de 15:1. */
+.experiences article,
+.competences-groupe,
+.en-bref dl div,
+.coordonnees {
+  padding: 1.5rem 1.75rem;
+  color: white;
+  background-color: var(--bleu-nuit);
+  background-image: var(--voile-violet);
+  border: 1px solid rgba(238, 238, 238, 0.25); /* le gris clair, à 25 % */
+  border-radius: 1.5rem;
+}
+
+/* Expériences : le titre plus grand, la ligne de dates en jaune */
+.experiences h3 {
+  font-size: 1.25rem;
+}
+
+.experiences h3 + p {
+  margin-top: 0.25rem;
+  color: var(--surligne);
+}
+
+/* --- Compétences : groupes côte à côte s'il y a la place --- */
+.competences-groupes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* La carte elle-même : voir « Cartes foncées » */
+.competences-groupe {
+  flex: 1 1 14rem;
+}
+
+.competences-groupe h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* Les savoir-être se distinguent des compétences techniques et des outils.
+   Techniques et Outils : la carte foncée, sans changement.
+   Savoir-être : carte violet vif, texte blanc (8,6:1).
+   Cette règle vient APRÈS celle des cartes foncées : à spécificité égale
+   (une classe), c'est la dernière règle qui l'emporte. */
+.competences-savoir-etre {
+  background-color: var(--violet);
+  background-image: none; /* retire le voile violet de la carte foncée */
+}
+
+/* --- Badges (compétences, technologies des projets) ---
+   La liste devient une rangée d'étiquettes : côte à côte,
+   avec retour à la ligne s'il n'y a plus de place, sans puces ni retrait. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque badge : une petite étiquette pleine, comme dans un éditeur de code.
+   Les badges sont toujours sur une carte foncée : jaune, texte bleu nuit (15:1). */
+.badges li {
+  padding: 0.2rem 0.6rem;
+  color: var(--bleu-nuit);
+  background-color: var(--surligne);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Exception : sur la carte violette des savoir-être, blanc, texte violet (8,6:1).
+   Cette règle vient APRÈS la règle générale, et son sélecteur
+   est plus précis (une classe de plus) : c'est elle qui l'emporte. */
+.competences-savoir-etre .badges li {
+  color: var(--violet);
+  background-color: var(--fond);
+}
+
+/* Compétences liées à un projet : chaque badge est un lien.
+   Le lien prend la couleur du badge (inherit = la même que l'élément parent),
+   sans soulignement : toutes les compétences sont des liens,
+   il n'y a pas de badge « simple » dont il faudrait les distinguer.
+   Le lien occupe tout le badge, pour que toute la surface soit cliquable :
+   il reprend la marge intérieure du badge (padding), et une marge
+   négative de même valeur annule celle du badge. */
+.badges a {
+  display: block;
+  margin: -0.2rem -0.6rem;
+  padding: 0.2rem 0.6rem;
+  color: inherit;
+  font-weight: inherit; /* pas le gras des autres liens */
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+/* Au survol, les couleurs s'échangent :
+   badge jaune → blanc, texte violet (8,6:1) ;
+   badge blanc → jaune, texte bleu nuit (15:1). */
+.badges a:hover {
+  color: var(--violet);
+  background-color: var(--fond);
+}
+
+.competences-savoir-etre .badges a:hover {
+  color: var(--bleu-nuit);
+  background-color: var(--surligne);
+}
+
+/* Sur les cartes foncées et violettes, le contour de focus violet
+   ne se verrait pas : il devient jaune */
+.competences-groupe a:focus-visible {
+  outline-color: var(--surligne);
+}
+
+/* --- À propos (page d'accueil) : un encadré jaune pour la mettre en valeur ---
+   Les autres rubriques prennent toute la largeur et centrent leur contenu
+   avec une marge INTÉRIEURE (padding, voir « L'astuce des bandeaux »).
+   Ici, on veut que l'encadré lui-même soit centré : on utilise donc
+   le même calcul en marge EXTÉRIEURE (margin), et un padding fixe.
+   Texte et titre en bleu nuit sur le jaune : 15:1. */
+.apropos {
+  margin: 2.5rem max(1.5rem, (100% - var(--largeur)) / 2);
+  padding: 1.5rem 1.75rem;
+  color: var(--bleu-nuit);
+  background-color: var(--surligne);
+  border-radius: 1.5rem;
+}
+
+/* Le violet des titres passerait aussi (7:1), mais ressort moins sur le jaune.
+   Le titre prend la police technique, comme un commentaire de code. */
+.apropos h2 {
+  margin-bottom: 0.5rem;
+  color: var(--bleu-nuit);
+  font-family: var(--police-code);
+  font-size: 1.15rem; /* la taille du texte de l'encadré */
+}
+
+.apropos p {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+/* --- En bref (page d'accueil) ---
+   Chaque paire terme / description du <dl> devient une petite carte.
+   Grille : une colonne sur mobile, deux sur grand écran (voir les media queries). */
+.en-bref dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* La carte elle-même : voir « Cartes sur fond foncé » */
+
+/* Le terme : une petite étiquette jaune au-dessus de l'information */
+.en-bref dt {
+  margin-bottom: 0.25rem;
+  color: var(--surligne);
+  font-size: 0.85rem;
+}
+
+/* Le navigateur décale les <dd> vers la droite : on annule ce retrait */
+.en-bref dd {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* --- Cartes projets (page d'accueil) --- */
+/* Grille : une colonne sur mobile, deux sur grand écran (voir les media queries).
+   Avec Flexbox, la 3e carte s'étirerait sur toute la ligne ;
+   la grille, elle, garde des colonnes de même largeur. */
+.projets {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Carte foncée, comme Expériences et Compétences (même fond, mêmes coins),
+   mais sans contour : l'image en haut suffit à délimiter la carte.
+   La carte est elle-même un conteneur flex, en colonne :
+   cela permet de changer l'ordre d'affichage de ses éléments.
+   Pas de padding à gauche et à droite : l'image peut ainsi toucher les bords.
+   overflow: hidden coupe les coins de l'image pour suivre l'arrondi de la carte. */
+.projet {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  overflow: hidden;
+  color: white;
+  background-color: var(--bleu-nuit);
+  background-image: var(--voile-violet);
+  border-radius: 1.5rem;
+}
+
+/* Dans le HTML, le titre vient avant l'image (ordre de lecture).
+   À l'écran, order: -1 affiche l'image en premier, en haut de la carte. */
+.projet figure {
+  order: -1;
+  margin: 0;
+}
+
+/* L'image occupe toute la largeur de la carte.
+   display: block supprime le petit espace que le navigateur laisse
+   sous une image (elle est traitée par défaut comme du texte). */
+.projet img {
+  display: block;
+  width: 100%;
+}
+
+/* Le texte, lui, garde une marge à gauche et à droite
+   (la même que la marge intérieure des autres cartes foncées) */
+.projet h3,
+.projet p,
+.projet figcaption,
+.projet .badges {
+  margin-left: 1.75rem;
+  margin-right: 1.75rem;
+}
+
+.projet h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.2rem;
+}
+
+/* Légende de l'image : date et contexte du projet,
+   en jaune comme les dates des Expériences (15:1) */
+.projet figcaption {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--surligne);
+}
+
+/* Espace minimal entre les badges et les liens
+   (la marge haute des liens est « auto », voir plus bas) */
+.projet .badges {
+  margin-bottom: 1rem;
+}
+
+/* Liens d'action en bas de carte (« Voir le site »…) : espacés */
+.projet a {
+  margin-right: 1rem;
+}
+
+/* Les cartes d'une même ligne de la grille ont la même hauteur.
+   Pour que les liens soient toujours en bas, même quand le texte est court :
+   dans un conteneur flex, margin-top: auto prend tout l'espace libre
+   au-dessus du dernier paragraphe (celui des liens) et le pousse en bas. */
+.projet p:last-of-type {
+  margin-top: auto;
+}
+
+/* --- Icônes (coordonnées de la page Contact, certifications du CV) ---
+   inline-block + largeur fixe : toutes les icônes occupent la même place,
+   les textes qui suivent sont donc alignés les uns sous les autres. */
+.icone {
+  display: inline-block;
+  width: 1.5em;
+  text-align: center;
+}
+
+/* Une image en ligne s'aligne sur la ligne de base du texte :
+   on la centre plutôt sur la hauteur des lettres. */
+.icone img {
+  vertical-align: middle;
+}
+
+/* --- Certifications (page CV) : liste sans puces ---
+   Les icônes jouent le rôle des puces. On retire aussi le retrait
+   à gauche que le navigateur ajoute aux listes (padding-left). */
+.certifications {
+  padding: 0;
+  list-style: none;
+}
+
+.certifications li {
+  margin-bottom: 0.5rem;
+}
+
+/* --- Coordonnées (page Contact) : carte foncée, voir « Cartes foncées » ---
+   Dans un conteneur flex, les éléments s'étirent par défaut à la hauteur
+   du plus grand (ici, le formulaire). align-self: flex-start garde
+   à la carte la hauteur de son contenu.
+   Ombre jaune décalée, comme la photo de l'accueil. Elle ne prend pas
+   de place dans la page : la marge à droite lui en laisse (utile sur mobile,
+   où la carte occupe toute la largeur), l'espace entre les blocs
+   (gap de .contact) fait de même en dessous. */
+.coordonnees {
+  align-self: flex-start;
+  margin-right: 1rem;
+  box-shadow: var(--ombre-jaune);
+}
+
+.coordonnees h2 {
+  color: white;
+}
+
+/* Un tiret bas jaune après le titre (et après le logo de l'en-tête),
+   comme le curseur du logo de l'école.
+   C'est un simple rectangle dessiné en CSS (content vide) :
+   il n'ajoute aucun caractère que lirait un lecteur d'écran. */
+.logo a::after,
+.coordonnees h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.12em;
+  margin-left: 0.1em;
+  background-color: var(--surligne);
+}
+
+/* Chaque coordonnée est séparée de la suivante par un trait fin et clair */
+.coordonnees p {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(238, 238, 238, 0.25); /* le gris clair, à 25 % */
+}
+
+.coordonnees p:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* --- Formulaire (page Contact) : directement sur le fond blanc --- */
+
+form p {
+  margin: 0 0 1rem;
+}
+
+/* Groupes de champs : un cadre discret, le nom du groupe en couleur d'accent */
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1rem 0;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+legend {
+  padding: 0 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+/* La bordure des champs doit contraster à 3:1 avec le fond (WCAG) */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: var(--fond);
+  font: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* La case à cocher garde sa taille et son label reste à côté d'elle.
+   [type="checkbox"] : sélecteur d'attribut, il cible les cases à cocher.
+   « + » : le label placé juste après une case à cocher. */
+input[type="checkbox"] {
+  width: auto;
+}
+
+input[type="checkbox"] + label {
+  display: inline;
+  font-weight: normal;
+}
+
+button {
+  padding: 0.7rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background-color: var(--bleu-nuit);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Bleu nuit, puis violet vif au survol : texte blanc (18:1, puis 8,6:1) */
+button:hover {
+  background-color: var(--violet);
+}
+
+/* Information sur les données, sous le bouton : plus discrète (5,7:1 sur blanc) */
+.mention-donnees {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+/* --- Mentions légales : fiche du traitement des données --- */
+.traitement dt {
+  font-weight: 700;
+}
+
+/* Le navigateur décale les <dd> vers la droite : on annule ce retrait */
+.traitement dd {
+  margin: 0 0 0.75rem;
+}
+
+/* --- Bouton « Retour en haut » : toujours visible en bas à droite --- */
+.retour-haut {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* La flèche reste blanche au survol (elle prend la couleur du texte du lien) */
+.retour-haut:hover {
+  color: white;
+  background-color: var(--accent-fonce);
+}
+
+/* Double anneau blanc et foncé : visible sur fond clair comme sur le pied de page */
+.retour-haut:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--bleu-nuit);
+}
+
+/* --- Lien d'évitement « Aller au contenu » ---
+   Placé hors de l'écran (au-dessus de la page) tant qu'il n'a pas le focus.
+   Au premier appui sur Tab, il descend et devient visible, en haut à gauche.
+   Jaune, texte bleu nuit (15:1), au-dessus de l'en-tête fixé (z-index). */
+.lien-evitement {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  color: var(--bleu-nuit);
+  background-color: var(--surligne);
+  border-radius: 6px;
+}
+
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+/* --- Texte masqué à l'écran mais lu par les lecteurs d'écran ---
+   (display: none le cacherait aussi aux lecteurs d'écran) */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ========== 5. MEDIA QUERIES ========== */
+
+/* Défilement doux vers les ancres, sauf si l'utilisateur
+   a demandé à son système de réduire les animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Tablette et ordinateur (à partir de 48em, soit 768 px) */
+@media (min-width: 48em) {
+
+  /* L'en-tête reste en haut pendant le défilement.
+     Sur mobile, il prendrait trop de place à l'écran. */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  /* Une ancre ne doit pas arriver sous l'en-tête fixé
+     (contenu principal ciblé par le lien d'évitement, sections,
+     et cartes projets ciblées depuis les compétences du CV) */
+  main,
+  section,
+  .projet {
+    scroll-margin-top: 5rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  main > section {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  /* Page Contact : plus d'espace entre les coordonnées et le formulaire */
+  .contact {
+    gap: 4rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  fieldset {
+    padding: 1.25rem 1.25rem 0.25rem;
+  }
+
+  /* Sur grand écran, la photo est décalée vers la droite :
+     elle est plus large que son cadre (135 % de sa largeur),
+     et alignée sur son bord gauche. Ce qui dépasse à droite
+     sort donc de l'écran. (Avec cover, la photo ferait exactement
+     la largeur de son cadre : impossible de la décaler.)
+     Son cadre est le bandeau, ou la fenêtre avec l'effet de parallaxe
+     (voir la media query suivante). */
+  .hero {
+    min-height: 22rem;
+    background-size: 135% auto;
+    background-position: left center;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  /* Boutons : la taille et les marges d'origine sur grand écran */
+  .hero .boutons {
+    font-size: 1.15rem;
+  }
+
+  /* Pied de page : le logo à gauche, liens et copyright à droite */
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: right;
+  }
+
+  .ecole {
+    text-align: left;
+  }
+
+  footer ul {
+    justify-content: flex-end;
+  }
+
+  .bouton {
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Page d'accueil : projets sur deux colonnes
+     de même largeur (fr = une part de l'espace libre) */
+  .projets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* En bref : trois colonnes. La 1re carte (titre visé)
+     occupe toute la ligne : grid-column: 1 / -1 l'étend de la 1re ligne
+     de la grille à la dernière (-1 = la dernière, quel que soit leur nombre).
+     Les trois suivantes se placent en dessous, une par colonne. */
+  .en-bref dl {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .en-bref dl div:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  /* Page d'accueil : la photo à gauche, le texte à droite.
+     Le texte est maintenant à côté de la photo : on reprend
+     le filtre diagonal des autres pages (voir .hero).
+     Seul le bandeau de la page d'accueil occupe les trois quarts de l'écran
+     (vh : pourcentage de la hauteur de la fenêtre). */
+  .presentation {
+    min-height: 75vh;
+    background-image:
+      linear-gradient(to bottom right, rgba(70, 10, 230, 0.9), rgba(25, 15, 45, 0.95)),
+      url("../images/fond-hero.jpg");
+    flex-direction: row;
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .photo {
+    width: 17.5rem;
+    height: 17.5rem;
+  }
+}
+
+/* Effet de parallaxe : le dégradé défile avec le bandeau (scroll),
+   la photo reste immobile dans la fenêtre (fixed).
+   Deux conditions, reliées par « and » :
+   - grand écran : plusieurs navigateurs mobiles ignorent fixed,
+     et la photo y serait agrandie à la hauteur de tout l'écran ;
+   - l'utilisateur n'a pas demandé à réduire les animations :
+     un décalage de plans pendant le défilement peut donner
+     des vertiges ou des nausées à certaines personnes. */
+@media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    background-attachment: scroll, fixed;
+  }
 }
