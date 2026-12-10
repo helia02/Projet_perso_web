@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hélia Baudey, étudiante en informatique à Avignon, reche<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV de Léa Martin : formation, expériences, compétences, langues et centres d'intérêt">
+  <title>Léa Martin – CV</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Icône de l'onglet du navigateur -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!--
+    Open Graph : titre, description et image affichés quand on partage
+    la page sur un réseau social ou une messagerie.
+    og:url et og:image demandent une adresse complète (absolue) :
+    remplacer https://www.exemple.fr/ par l'adresse du site en ligne,
+    sur chaque page.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Léa Martin – CV">
+  <meta property="og:description" content="CV de Léa Martin : formation, expériences, compétences, langues et centres d'intérêt">
+  <meta property="og:url" content="https://www.exemple.fr/cv.html">
+  <meta property="og:image" content="https://www.exemple.fr/images/lea-martin.jpg">
+</head>
+<!--
+  id="haut" : cible du bouton « Retour en haut » du pied de page.
+-->
+<body id="haut">
+
+  <!-- Lien d'évitement : premier lien de la page, il permet aux personnes
+       qui naviguent au clavier de sauter le menu. Masqué jusqu'à ce qu'il reçoive le focus. -->
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ========== EN-TÊTE : identique sur toutes les pages ========== -->
+  <header>
+    <p class="logo"><a href="index.html">Léa Martin</a></p>
+    <!-- Deux <nav> sur la page CV : aria-label permet de les distinguer -->
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="cv.html" aria-current="page">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ========== INTRODUCTION ========== -->
+    <section id="intro" class="hero">
+      <h1>CV</h1>
+      <p>Mon parcours en détail : formation, expériences et compétences.</p>
+      <p class="boutons">
+        <a href="docs/cv-lea-martin.pdf" target="_blank" class="bouton bouton-principal">Télécharger mon CV <span class="info-fichier">(PDF, 135 Ko)</span> <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+      </p>
+    </section>
+
+    <!-- Sommaire interne : liens vers les id des sections (ancres) -->
+    <nav aria-label="Sommaire">
+      <ul>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#langues">Langues</a></li>
+        <li><a href="#interets">Centres d'intérêt</a></li>
+      </ul>
+    </nav>
+
+    <!-- ========== 1. FORMATION ========== -->
+    <!-- L'id sert de cible au sommaire, la classe sert au style -->
+    <section id="formation" class="formation">
+      <h2>Formation</h2>
+
+      <article>
+        <h3>Bachelor Informatique</h3>
+        <p>CODA – Avignon</p>
+        <p><time datetime="2026-09">Septembre 2026</time> – en cours</p>
+      </article>
+
+      <article>
+        <h3>Baccalauréat général – Spécialités NSI et Mathématiques</h3>
+        <p>Lycée Jean Moulin – Avignon</p>
+        <p><time datetime="2026">2026</time>, mention bien</p>
+      </article>
+    </section>
+
+    <!-- ========== 2. EXPÉRIENCES ========== -->
+    <section id="experiences" class="experiences">
+      <h2>Expériences</h2>
+
+      <article>
+        <h3>Vendeuse – Librairie Le Marque-Page</h3>
+        <p>
+          Job d'été, de <time datetime="2025-07">juillet</time>
+          à <time datetime="2025-08">août 2025</time>
+        </p>
+        <ul>
+          <li>Conseil et accueil des clients</li>
+          <li>Gestion des stocks et mise en rayon</li>
+          <li>Mise à jour des nouveautés sur la page Instagram de la librairie</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Bénévole – Association Code pour Tous</h3>
+        <p><time datetime="2024">2024</time> – <time datetime="2026">2026</time></p>
+        <ul>
+          <li>Animation d'ateliers d'initiation à Scratch pour des collégiens</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========== 3. COMPÉTENCES ========== -->
+    <section id="competences">
+      <h2>Compétences</h2>
+
+      <!-- Conteneur flex : les 3 catégories côte à côte -->
+      <div class="competences-groupes">
+
+        <div class="competences-groupe competences-techniques">
+          <h3>Techniques</h3>
+          <ul class="badges">
+            <li><a href="index.html#projet-site-cv">HTML / CSS<span class="visuellement-cache"> : voir le projet Site CV en ligne</span></a></li>
+            <li>Python (bases)</li>
+            <li><a href="index.html#projet-jeu">Scratch<span class="visuellement-cache"> : voir le projet Jeu « Chat Pêcheur »</span></a></li>
+          </ul>
+        </div>
+
+        <div class="competences-groupe competences-outils">
+          <h3>Outils</h3>
+          <ul class="badges">
+            <li>VS Code</li>
+            <li><a href="index.html#projet-site-cv">Git et GitHub (découverte)<span class="visuellement-cache"> : voir le projet Site CV en ligne</span></a></li>
+            <li><a href="index.html#projet-librairie">Figma (découverte)<span class="visuellement-cache"> : voir le projet Site vitrine pour une librairie</span></a></li>
+          </ul>
+        </div>
+
+        <div class="competences-groupe competences-savoir-etre">
+          <h3>Savoir-être</h3>
+          <ul class="badges">
+            <li>Curiosité</li>
+            <li>Travail en équipe</li>
+            <li><a href="index.html#projet-jeu">Pédagogie<span class="visuellement-cache"> : voir le projet Jeu « Chat Pêcheur »</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 4. CERTIFICATIONS ========== -->
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <!--
+        Liste sans puces : les icônes les remplacent.
+        Le drapeau est une image SVG et non un emoji : Windows n'affiche
+        pas les emojis de drapeaux (on verrait seulement « GB »).
+        Les icônes sont décoratives : aria-hidden="true" évite qu'un lecteur
+        d'écran lise leur nom (« toque de diplômé »…), et l'image a un alt vide.
+      -->
+      <ul class="certifications">
+        <li>
+          <span class="icone" aria-hidden="true"><img src="images/drapeau-royaume-uni.svg" alt="" width="24" height="12"></span>
+          TOEIC (anglais) – 850 points – <time datetime="2026">2026</time>
+        </li>
+        <li>
+          <span class="icone" aria-hidden="true">👩‍⚕️</span>
+          PSC1 – Prévention et secours civiques de niveau 1 – <time datetime="2025">2025</time>
+        </li>
+        <li>
+          <span class="icone" aria-hidden="true">🎓</span>
+          Certification Pix (compétences numériques) – 450 points – <time datetime="2026">2026</time>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 5. LANGUES ========== -->
+    <section id="langues">
+      <h2>Langues</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Langue</th>
+            <th scope="col">Niveau</th>
+            <th scope="col">Certification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Français</td>
+            <td>Langue maternelle</td>
+            <!--
+              Le tiret est affiché mais pas lu (aria-hidden) ;
+              « Aucune » est lu par les lecteurs d'écran mais pas affiché.
+            -->
+            <td><span aria-hidden="true">–</span><span class="visuellement-cache">Aucune</span></td>
+          </tr>
+          <tr>
+            <td>Anglais</td>
+            <td>B2</td>
+            <td>TOEIC (850 points)</td>
+          </tr>
+          <tr>
+            <td>Espagnol</td>
+            <td>A2</td>
+            <td><span aria-hidden="true">–</span><span class="visuellement-cache">Aucune</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== 6. CENTRES D'INTÉRÊT ========== -->
+    <section id="interets">
+      <h2>Centres d'intérêt</h2>
+      <ul>
+        <li>Jeux vidéo indépendants</li>
+        <li>Photographie urbaine</li>
+        <li>Escalade en salle</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE : identique sur toutes les pages ========== -->
+  <footer>
+    <p class="ecole">
+      En formation à
+      <!-- Lien sur une image : c'est le texte alternatif (alt) qui donne son nom au lien -->
+      <a href="https://www.coda.school/" target="_blank">
+        <img src="images/logo-coda.png" alt="CODA, École supérieure d'Informatique" width="684" height="269"><span class="visuellement-cache"> (nouvel onglet)</span>
+      </a>
+    </p>
+    <!--
+      target="_blank" ouvre le lien dans un nouvel onglet : on le signale.
+      La flèche ↗ est affichée mais pas lue (aria-hidden) ;
+      « (nouvel onglet) » est lu par les lecteurs d'écran mais pas affiché
+      (classe visuellement-cache). Même principe pour tous les liens du site
+      qui s'ouvrent dans un nouvel onglet.
+    -->
+    <!-- Conteneur de mise en page : liens et copyright, regroupés à droite -->
+    <div class="pied-liens">
+      <ul>
+        <li><a href="https://github.com/" target="_blank">Mon profil GitHub <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank">Mon profil LinkedIn <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a href="docs/cv-lea-martin.pdf" target="_blank" class="bouton">Télécharger mon CV <span class="info-fichier">(PDF, 135 Ko)</span> <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+      </ul>
+      <p>&copy; 2026 Léa Martin – <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+    </div>
+    <!--
+      Bouton « Retour en haut » : l'icône SVG est décorative (aria-hidden),
+      c'est le texte masqué qui donne son nom au lien pour les lecteurs d'écran.
+    -->
+    <a href="#haut" class="retour-haut">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+      <span class="visuellement-cache">Retour en haut</span>
+    </a>
+  </footer>
+
+</body>
+</html>
+rche une alternance en développement d'applications à partir de septembre 2027">
+  <title>Léa Martin – étudiante en développement web</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Léa Martin – étudiante en développement web">
+  <meta property="og:description" content="Léa Martin, étudiante en informatique à Avignon, recherche une alternance en développement d'applications à partir de septembre 2027">
+  <meta property="og:url" content="https://www.exemple.fr/index.html">
+  <meta property="og:image" content="https://www.exemple.fr/images/lea-martin.jpg">
+</head>
+<body id="haut">
+
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ========== EN-TÊTE : identique sur toutes les pages ========== -->
+  <header>
+    <p class="logo"><a href="index.html">Léa Martin</a></p>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ========== 1. PRÉSENTATION ========== -->
+    <section id="presentation" class="hero presentation">
+      <!-- Conteneur de mise en page : regroupe le texte pour le placer à côté de la photo -->
+      <div class="presentation-texte">
+        <h1>Léa Martin</h1>
+        <p>Bachelor Informatique · option Développeur Full Stack</p>
+        <p>À la recherche d'une <strong>alternance</strong> à partir de <time datetime="2027-09">septembre 2027</time>.</p>
+        <p class="boutons">
+          <a href="cv.html" class="bouton bouton-principal">Voir mon CV</a>
+          <a href="contact.html" class="bouton">Me contacter</a>
+        </p>
+      </div>
+      <!-- Dans le code, la photo vient après le titre ; le CSS l'affiche à gauche -->
+      <img src="images/lea-martin.jpg" alt="Portrait de Léa Martin" width="280" height="280" class="photo">
+    </section>
+
+    <!-- ========== 2. À PROPOS ========== -->
+    <section id="apropos" class="apropos">
+      <h2>À propos</h2>
+      <p>
+        Passionnée par le numérique depuis le lycée, j'ai découvert la programmation en créant de petits jeux. Aujourd'hui, j'apprends à concevoir des sites web <em>accessibles</em> et <em>agréables à utiliser</em>.
+      </p>
+    </section>
+
+    <!-- ========== 3. INFOS PRATIQUES ========== -->
+    <section id="en-bref" class="en-bref">
+      <h2>En bref</h2>
+      <dl>
+        <div>
+          <dt>Titre visé</dt>
+          <dd><a href="https://www.francecompetences.fr/recherche/rncp/37873/" target="_blank">Concepteur Développeur d'Applications (fiche RNCP 37873) <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></dd>
+        </div>
+        <div>
+          <dt>Alternance</dt>
+          <dd>Contrat d'apprentissage à&nbsp;partir de <time datetime="2027-09">septembre 2027</time></dd>
+        </div>
+        <div>
+          <dt>Rythme</dt>
+          <dd>3&nbsp;semaines en entreprise, 1&nbsp;semaine en formation</dd>
+        </div>
+        <div>
+          <dt>Mobilité</dt>
+          <dd>Permis B</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ========== 4. PROJETS ========== -->
+    <section id="projets">
+      <h2>Projets</h2>
+      <p>
+        Une sélection de projets réalisés en cours et sur mon temps libre.
+        Les technologies utilisées sont détaillées dans la rubrique
+        <a href="cv.html#competences">Compétences</a> de mon CV.
+      </p>
+
+      <!-- Conteneur grid : les cartes projets sur deux colonnes -->
+      <div class="projets">
+
+        <!--
+          Dans chaque carte : le titre d'abord, puis l'image
+          (le CSS affiche l'image en premier, l'ordre de lecture reste le bon).
+          alt = ce que montre l'image ; figcaption = la date et le contexte
+          du projet, visibles par tous. Les deux ne doivent pas répéter le titre.
+        -->
+        <article id="projet-site-cv" class="projet">
+          <h3>Site CV en ligne</h3>
+          <figure>
+            <img src="images/projet-cv.jpg" alt="Ordinateur portable affichant la page d'accueil du site : photo de Léa Martin, menu de navigation et encadré « À propos »" width="800" height="500">
+            <figcaption><time datetime="2026-11">Novembre 2026</time> – projet de cours</figcaption>
+          </figure>
+          <p>
+            Création de mon site personnel en trois pages : accueil, CV et contact.
+            Premier projet réalisé <strong>entièrement à la main</strong>, sans framework.
+          </p>
+          <ul class="badges">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Flexbox</li>
+          </ul>
+          <p>
+            <a href="https://github.com/" target="_blank">Voir le code <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </p>
+        </article>
+
+        <article id="projet-librairie" class="projet">
+          <h3>Site vitrine pour une librairie</h3>
+          <figure>
+            <img src="images/projet-librairie.jpg" alt="Tablette tenue en main, affichant une bibliothèque en ligne : grille de couvertures de livres" width="800" height="500">
+            <figcaption><time datetime="2025-08">Août 2025</time> – projet personnel</figcaption>
+          </figure>
+          <p>
+            Maquette d'un site présentant les nouveautés et les événements de la
+            librairie où j'ai travaillé l'été.
+          </p>
+          <ul class="badges">
+            <li>Figma</li>
+            <li>HTML</li>
+          </ul>
+          <p>
+            <a href="https://www.figma.com/" target="_blank">Voir la maquette <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </p>
+        </article>
+
+        <article id="projet-jeu" class="projet">
+          <h3>Jeu « Chat Pêcheur »</h3>
+          <figure>
+            <img src="images/projet-jeu.svg" alt="Un chat sur un ponton attrape des poissons qui sautent hors de l'eau" width="400" height="250">
+            <figcaption><time datetime="2024">2024</time> – atelier Code pour Tous</figcaption>
+          </figure>
+          <p>
+            Petit jeu créé comme exemple pour les ateliers d'initiation à la
+            programmation que j'animais auprès de collégiens.
+          </p>
+          <ul class="badges">
+            <li>Scratch</li>
+          </ul>
+          <p>
+            <a href="https://scratch.mit.edu/" target="_blank">Jouer en ligne <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE : identique sur toutes les pages ========== -->
+  <footer>
+    <p class="ecole">
+      En formation à
+      <a href="https://www.coda.school/" target="_blank">
+        <img src="images/logo-coda.png" alt="CODA, École supérieure d'Informatique" width="684" height="269"><span class="visuellement-cache"> (nouvel onglet)</span>
+      </a>
+    </p>
+    <div class="pied-liens">
+      <ul>
+        <li><a href="https://github.com/" target="_blank">Mon profil GitHub <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank">Mon profil LinkedIn <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+        <li><a href="docs/cv-lea-martin.pdf" target="_blank" class="bouton">Télécharger mon CV <span class="info-fichier">(PDF, 135 Ko)</span> <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+      </ul>
+      <p>&copy; 2026 Léa Martin – <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+    </div>
+    <a href="#haut" class="retour-haut">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+      <span class="visuellement-cache">Retour en haut</span>
+    </a>
+  </footer>
+
+</body>
+</html>
