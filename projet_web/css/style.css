@@ -135,8 +135,9 @@ a:hover {
 
 /* Images fluides : jamais plus larges que leur conteneur */
 img {
-  max-width: 100%;
-  height: auto;
+  height: 400px;              /* ou min-height */
+  background-size: cover;
+  background-position: center;
 }
 
 address {
