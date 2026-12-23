@@ -468,3 +468,11 @@ article h3 {
     background-attachment: scroll, fixed;
   }
 }
+
+/*schéma de la db*/
+.schema {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: start;
+}
