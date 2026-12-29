@@ -39,95 +39,131 @@
     <section id="sql">
       <h2>SQL</h2>
       <h3>Structure de la base de données</h3>
+      <p>Sélectionnez un tableau pour découvrir son rôle.</p>
+
       <div class="schema">
-        <table class="historique">
-          <caption>historique</caption>
-          <tr>
-            <th>Colonne</th>
-            <th>Type</th>
-          </tr>
-          <tr>
-            <td>id</td>
-            <td>int</td>
-          </tr>
-          <tr>
-            <td>action</td>
-            <td>plus / moins</td>
-          </tr>
-          <tr>
-            <td>valeur</td>
-            <td>int</td>
-          </tr>
-          <tr>
-            <td>date_action</td>
-            <td>timestamp</td>
-          </tr>
-          <tr>
-            <td>esp_id</td>
-            <td>varchar(17)</td>
-          </tr>
-          <tr>
-            <td>salle_id</td>
-            <td>int</td>
-          </tr>
+        <table class="table_historique">
+          <caption>
+            <a id="table-historique" href="#role-historique">historique</a>
+          </caption>
+          <tbody>
+            <tr>
+              <td>id PK, AUTO_INCREMENT</td>
+              <td>int</td>
+            </tr>
+            <tr>
+              <td>action NOT NULL (plus, moins)</td>
+              <td>enum_plus_moins</td>
+            </tr>
+            <tr>
+              <td>valeur NOT NULL</td>
+              <td>int</td>
+            </tr>
+            <tr>
+              <td>date_action NOT NULL, DEFAULT CURRENT_TIMESTAMP()</td>
+              <td>timestamp</td>
+            </tr>
+            <tr>
+              <td>esp_id FK, NULL → esp.esp_id</td>
+              <td>varchar(17)</td>
+            </tr>
+            <tr>
+              <td>salle_id NULL (non lié)</td>
+            </tr>
+          </tbody>
         </table>
-        <p class="fleche" aria-hidden="true">→</p>
-        <table class="esp">
-          <caption>esp</caption>
-          <tr>
-            <th>Colonne</th>
-            <th>Type</th>
-          </tr>
-          <tr>
-            <td>esp_id</td>
-            <td>varchar(17)</td>
-          </tr>
-          <tr>
-            <td>presence_id</td>
-            <td>int</td>
-          </tr>
+
+        <div class="connecteur historique-esp" aria-hidden="true"></div>
+
+        <table class="table_esp">
+          <caption>
+            <a id="table-esp" href="#role-esp">esp</a>
+          </caption>
+          <tbody>
+            <tr>
+              <td>esp_id PK</td>
+              <td>varchar(17)</td>
+            </tr>
+            <tr>
+              <td>presence_id FK, NOT NULL → presence.id</td>
+              <td>int</td>
+            </tr>
+            <tr>
+              <td>nb_personnes NOT NULL, DEFAULT 0</td>
+              <td>int</td>
+            </tr>
+          </tbody>
         </table>
-        <p class="fleche" aria-hidden="true">→</p>
-        <table class="presence">
-          <caption>presence</caption>
-          <tr>
-            <th>Colonne</th>
-            <th>Type</th>
-          </tr>
-          <tr>
-            <td>id</td>
-            <td>int</td>
-          </tr>
-          <tr>
-            <td>presence-name</td>
-            <td>varchar(100)</td>
-          </tr>
-          <tr>
-            <td>nb_personnes</td>
-            <td>int</td>
-          </tr>
+
+        <div class="connecteur esp-presence" aria-hidden="true"></div>
+
+        <table class="table_presence">
+          <caption>
+            <a id="table-presence" href="#role-presence">presence</a>
+          </caption>
+          <tbody>
+            <tr>
+              <td>id  PK, AUTO_INCREMENT</td>
+              <td>int</td>
+            </tr>
+            <tr>
+              <td>presence_name — NOT NULL, DEFAULT 'Salle 1'</td>
+              <td>varchar(100)</td>
+            </tr>
+            <tr>
+              <td> nb_personnes  NOT NULL,DEFAULT 0</td>
+              <td>int</td>
+            </tr>
+          </tbody>
         </table>
-        <table class="mdp">
-          <caption>mot_de_passe</caption>
-          <tr>
-            <th>Colonne</th>
-            <th>Type</th>
-          </tr>
-          <tr>
-            <td>id</td>
-            <td>int</td>
-          </tr>
-          <tr>
-            <td>username</td>
-            <td>varchar(100)</td>
-          </tr>
-          <tr>
-            <td>passwd</td>
-            <td>varchar(255)</td>
-          </tr>
+
+        <table class="table_mdp">
+          <caption>
+            <a id="table-mdp" href="#role-mdp">mot_de_passe</a>
+          </caption>
+          <tbody>
+            <tr>
+              <td>id  PK, AUTO_INCREMENT</td>
+              <td>int</td>
+            </tr>
+            <tr>
+              <td>username  NOT NULL, UNIQUE</td>
+              <td> varchar(100)</td>
+            </tr>
+            <tr>
+              <td>passwd  NOT NULL</td>
+              <td>varchar(255)</td>
+            </tr>
+          </tbody>
         </table>
       </div>
-      <p>La table esp relie chaque carte à une salle. La table presence contient le nombre de personnes, et la table historique garde tous les passages.</p>
+
+      <!-- Le lien de chaque tableau affiche uniquement son explication. -->
+      <div class="explication" id="role-historique" tabindex="-1">
+        <h4>historique</h4>
+        <p>Cette table enregistre chaque entrée et chaque sortie avec la date et l’heure du passage.</p>
+        <a href="#table-historique">Revenir au tableau</a>
+      </div>
+
+      <div class="explication" id="role-esp" tabindex="-1">
+        <h4>esp</h4>
+        <p>Cette table associe chaque carte ESP32 à une salle et conserve la valeur de son compteur.</p>
+        <a href="#table-esp">Revenir au tableau</a>
+      </div>
+
+      <div class="explication" id="role-presence" tabindex="-1">
+        <h4>presence</h4>
+        <p>Cette table indique le nom de chaque salle et le nombre de personnes qui s’y trouvent actuellement.</p>
+        <a href="#table-presence">Revenir au tableau</a>
+      </div>
+
+      <div class="explication" id="role-mdp" tabindex="-1">
+        <h4>mot_de_passe</h4>
+        <p>Le site utilise cette table pour vérifier le nom d’utilisateur et le mot de passe lors de la connexion.</p>
+        <a href="#table-mdp">Revenir au tableau</a>
+      </div>
+
+      <p class="resume-sql">La table esp relie chaque carte à une salle. La table presence contient le nombre de personnes, et la table historique garde tous les passages.</p>
     </section>
 
     <section id="esp32">
