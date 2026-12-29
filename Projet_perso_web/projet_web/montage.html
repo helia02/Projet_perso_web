@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le matériel, les branchements et le fonctionnement de notre compteur de personnes avec un ESP32.">
+  <title>Montage - Compteur de personnes ESP32</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body id="haut">
+
+  <header>
+    <p class="logo"><a href="index.html">Projet en groupe</a></p>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="montage.html" aria-current="page">Montage</a></li>
+        <li><a href="code.html">Programme</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Montage</h1>
+      <p>Le matériel, les branchements et le fonctionnement</p>
+    </section>
+
+    <nav class="sommaire" aria-label="Sommaire">
+      <ul>
+        <li><a href="#materiel">Matériel</a></li>
+        <li><a href="#branchements">Branchements</a></li>
+        <li><a href="#fonctionnement">Fonctionnement</a></li>
+      </ul>
+    </nav>
+
+    <section id="materiel">
+      <h2>Matériel</h2>
+      <div class="cartes">
+        <article>
+          <h3>Électronique</h3>
+          <ul>
+            <li>une carte ESP32</li>
+            <li>deux capteurs infrarouges</li>
+            <li>un écran LCD</li>
+            <li>des câbles</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Boîtier et logiciels</h3>
+          <ul>
+            <li>du bois pour le boîtier</li>
+            <li>Arduino IDE</li>
+            <li>VS Code</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="branchements">
+      <h2>Branchements</h2>
+      <table>
+        <caption>Connexions avec l'ESP32</caption>
+        <tr>
+          <th>Composant</th>
+          <th>Connexion</th>
+        </tr>
+        <tr>
+          <td>Capteur 1</td>
+          <td>broche 25</td>
+        </tr>
+        <tr>
+          <td>Capteur 2</td>
+          <td>broche 26</td>
+        </tr>
+        <tr>
+          <td>Écran LCD</td>
+          <td>I2C</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="fonctionnement">
+      <h2>Fonctionnement</h2>
+      <p>Les deux capteurs sont placés au niveau du passage. L'ordre dans lequel ils se déclenchent donne le sens.</p>
+      <ol>
+        <li>La personne passe devant un premier capteur.</li>
+        <li>Elle passe devant le deuxième capteur en moins d'une seconde.</li>
+        <li>Si le capteur 2 se déclenche en premier, c'est une entrée. Sinon, c'est une sortie.</li>
+        <li>L'écran devient vert pour une entrée et rouge pour une sortie.</li>
+      </ol>
+      <p>Si le deuxième capteur ne détecte rien, la personne a fait demi-tour et le passage est annulé.</p>
+    </section>
+  </main>
+
+  <footer>
+    <ul>
+      <li><a href="https://github.com/certiiiii/compteur-de-personne-powered-by-esp32">GitHub du projet</a></li>
+      <li><a href="https://github.com/helia02/Projet_perso_web">GitHub du site</a></li>
+      <li><a href="https://github.com/helia02">GitHub de Hélia</a></li>
+      <li><a href="https://github.com/certiiiii">GitHub de Camille</a></li>
+    </ul>
+    <p>&copy; 2026 Projet compteur de personnes - <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <a href="#haut" class="retour-haut" aria-label="Retour en haut">↑</a>
+
+</body>
+</html>

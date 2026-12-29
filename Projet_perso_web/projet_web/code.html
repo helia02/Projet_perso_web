@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La base de données, le code de l'ESP32 et les pages PHP de notre compteur de personnes.">
+  <title>Programme - Compteur de personnes ESP32</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body id="haut">
+
+  <header>
+    <p class="logo"><a href="index.html">Projet en groupe</a></p>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="montage.html">Montage</a></li>
+        <li><a href="code.html" aria-current="page">Programme</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Programme</h1>
+      <p>La base de données, le code de l'ESP32 et le PHP</p>
+    </section>
+
+    <nav class="sommaire" aria-label="Sommaire">
+      <ul>
+        <li><a href="#sql">SQL</a></li>
+        <li><a href="#esp32">ESP32</a></li>
+        <li><a href="#php">PHP</a></li>
+        <li><a href="#ameliorations">Améliorations</a></li>
+      </ul>
+    </nav>
+
+    <section id="sql">
+      <h2>SQL</h2>
+      <h3>Structure de la base de données</h3>
+      <div class="schema">
+        <table class="historique">
+          <caption>historique</caption>
+          <tr>
+            <th>Colonne</th>
+            <th>Type</th>
+          </tr>
+          <tr>
+            <td>id</td>
+            <td>int</td>
+          </tr>
+          <tr>
+            <td>action</td>
+            <td>plus / moins</td>
+          </tr>
+          <tr>
+            <td>valeur</td>
+            <td>int</td>
+          </tr>
+          <tr>
+            <td>date_action</td>
+            <td>timestamp</td>
+          </tr>
+          <tr>
+            <td>esp_id</td>
+            <td>varchar(17)</td>
+          </tr>
+          <tr>
+            <td>salle_id</td>
+            <td>int</td>
+          </tr>
+        </table>
+        <p class="fleche" aria-hidden="true">→</p>
+        <table class="esp">
+          <caption>esp</caption>
+          <tr>
+            <th>Colonne</th>
+            <th>Type</th>
+          </tr>
+          <tr>
+            <td>esp_id</td>
+            <td>varchar(17)</td>
+          </tr>
+          <tr>
+            <td>presence_id</td>
+            <td>int</td>
+          </tr>
+        </table>
+        <p class="fleche" aria-hidden="true">→</p>
+        <table class="presence">
+          <caption>presence</caption>
+          <tr>
+            <th>Colonne</th>
+            <th>Type</th>
+          </tr>
+          <tr>
+            <td>id</td>
+            <td>int</td>
+          </tr>
+          <tr>
+            <td>presence-name</td>
+            <td>varchar(100)</td>
+          </tr>
+          <tr>
+            <td>nb_personnes</td>
+            <td>int</td>
+          </tr>
+        </table>
+        <table class="mdp">
+          <caption>mot_de_passe</caption>
+          <tr>
+            <th>Colonne</th>
+            <th>Type</th>
+          </tr>
+          <tr>
+            <td>id</td>
+            <td>int</td>
+          </tr>
+          <tr>
+            <td>username</td>
+            <td>varchar(100)</td>
+          </tr>
+          <tr>
+            <td>passwd</td>
+            <td>varchar(255)</td>
+          </tr>
+        </table>
+      </div>
+      <p>La table esp relie chaque carte à une salle. La table presence contient le nombre de personnes, et la table historique garde tous les passages.</p>
+    </section>
+
+    <section id="esp32">
+      <h2>ESP32</h2>
+      <p>Quand une personne entre, la carte ajoute 1 au compteur et prévient le serveur par Wi-Fi.</p>
+      <pre><code>if (c1 == 1 &amp;&amp; lastC1 == 0 &amp;&amp; entry == 2) {
+  nombre_personne++;
+  lcd.setRGB(0, 255, 0);
+  envoyerCommande("plus");
+  entry = 0;
+}</code></pre>
+    </section>
+
+    <section id="php">
+      <h2>PHP</h2>
+      <div class="cartes">
+        <article>
+          <h3>api.php</h3>
+          <p>Reçoit les messages de l'ESP32 et met à jour la base de données.</p>
+        </article>
+        <article>
+          <h3>client.php</h3>
+          <p>Affiche le nombre de personnes et se met à jour toutes les 2 secondes.</p>
+        </article>
+        <article>
+          <h3>admin3.php</h3>
+          <p>Permet d'ajouter des salles et des compteurs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ameliorations">
+      <h2>Améliorations</h2>
+      <ul>
+        <li>hacher les mots de passe dans la base de données</li>
+        <li>ajouter des statistiques sur le site</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <ul>
+      <li><a href="https://github.com/certiiiii/compteur-de-personne-powered-by-esp32">GitHub du projet</a></li>
+      <li><a href="https://github.com/helia02/Projet_perso_web">GitHub du site</a></li>
+      <li><a href="https://github.com/helia02">GitHub de Hélia</a></li>
+      <li><a href="https://github.com/certiiiii">GitHub de Camille</a></li>
+    </ul>
+    <p>&copy; 2026 Projet compteur de personnes - <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <a href="#haut" class="retour-haut" aria-label="Retour en haut">↑</a>
+
+</body>
+</html>
