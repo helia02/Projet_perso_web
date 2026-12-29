@@ -470,9 +470,265 @@ article h3 {
 }
 
 /*schéma de la db*/
+/* =========================
+   CONTENEUR PRINCIPAL
+========================= */
+
 .schema {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    align-items: start;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        40px
+        minmax(0, 0.8fr)
+        40px
+        minmax(0, 1fr);
+
+    grid-template-areas:
+        "historique lien1 esp lien2 presence"
+        "mdp . . . .";
+
+    align-items: center;
+    row-gap: 30px;
+
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #F1F5F9;
+    border: 2px dashed #CBD5E1;
+    border-radius: 9px;
+}
+
+/* =========================
+   STYLE COMMUN DES TABLES
+========================= */
+
+.schema table {
+    width: 100%;
+    min-width: 0;
+
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 5px;
+
+    color: #243044;
+    font-size: 13px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.schema caption {
+    padding: 10px;
+    border-radius: 5px 5px 0 0;
+    font-weight: bold;
+    color: white;
+}
+
+.schema td,
+.schema th {
+    padding: 8px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.schema tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+   POSITION ET COULEURS
+========================= */
+
+.table_historique {
+    grid-area: historique;
+    background-color: #FFF1D6;
+
+    caption {
+        background-color: #AE7C30;
+    }
+}
+
+.table_esp {
+    grid-area: esp;
+    background-color: #E2F2E9;
+
+    caption {
+        background-color: #39836A;
+    }
+}
+
+.table_presence {
+    grid-area: presence;
+    background-color: #E5EDFA;
+
+    caption {
+        background-color: #5076B6;
+    }
+}
+
+.table_mdp {
+    grid-area: mdp;
+    background-color: #EFE4F8;
+
+    caption {
+        background-color: #8A62AE;
+    }
+}
+/* =========================
+   CONNECTEURS ET FLÈCHES
+========================= */
+
+.connecteur {
+    position: relative;
+    align-self: center;
+    justify-self: center;
+
+    width: 100%;
+    height: 2px;
+    background-color: #64748B;
+}
+
+.historique-esp {
+    grid-area: lien1;
+}
+
+.esp-presence {
+    grid-area: lien2;
+}
+
+/* Pointe de la flèche */
+
+.connecteur::after {
+    content: "";
+    position: absolute;
+
+    right: 2px;
+    top: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 2px solid #64748B;
+    border-right: 2px solid #64748B;
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.schema table:hover,
+.schema table:focus-visible {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference)
+       and (hover: hover)
+       and (min-width: 901px) {
+
+    .schema table:hover,
+    .schema table:focus-visible {
+        transform: scale(1.02);
+        z-index: 1;
+    }
+}
+
+/* =========================
+   RESPONSIVE TABLETTE
+========================= */
+
+@media (max-width: 900px) {
+
+    .schema {
+        grid-template-columns:
+            minmax(0, 1fr)
+            30px
+            minmax(0, 1fr);
+
+        grid-template-areas:
+            "historique lien1 esp"
+            ". . lien2"
+            "mdp . presence";
+
+        align-items: stretch;
+        row-gap: 0;
+        padding: 15px;
+    }
+
+    /* Flèche verticale */
+
+    .esp-presence {
+        width: 2px;
+        height: 35px;
+    }
+
+    .esp-presence::after {
+        top: auto;
+        right: auto;
+        bottom: 2px;
+        left: 50%;
+
+        transform: translateX(-50%) rotate(135deg);
+    }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .schema {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "historique"
+            "lien1"
+            "esp"
+            "lien2"
+            "presence"
+            "mdp";
+
+        padding: 10px;
+    }
+
+    .schema table {
+        font-size: 12px;
+    }
+
+    .schema td,
+    .schema th {
+        padding: 6px;
+    }
+
+    .connecteur {
+        width: 2px;
+        height: 30px;
+    }
+
+    .connecteur::after {
+        top: auto;
+        right: auto;
+        bottom: 2px;
+        left: 50%;
+
+        transform: translateX(-50%) rotate(135deg);
+    }
+
+    .table_mdp {
+        margin-top: 25px;
+    }
+}
+
+/* Accessibilité : mouvement réduit */
+
+@media (prefers-reduced-motion: reduce) {
+    .schema table {
+        transition: none;
+    }
 }
